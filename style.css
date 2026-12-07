@@ -194,7 +194,7 @@ body.state-eve .answer { animation: twinkle 1.6s ease-in-out infinite; }
 
 /* ---------- Calendar ---------- */
 .calendar { margin: 48px auto 0; }
-.calendar h3, .ticket h3, .lore h3 { font-size: 2rem; color: var(--gold); margin-bottom: 14px; }
+.calendar h3 { font-size: 2rem; color: var(--gold); margin-bottom: 14px; }
 .days { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 .day {
   width: 150px;
@@ -210,45 +210,6 @@ body.state-eve .answer { animation: twinkle 1.6s ease-in-out infinite; }
 .day .date { font-size: 2.6rem; font-weight: 700; padding: 6px 0 0; }
 .day .dow { font-size: .9rem; padding-bottom: 10px; opacity: .7; }
 .day.today { transform: translateY(-6px) scale(1.06); outline: 4px solid var(--gold); }
-
-/* ---------- Ticket ---------- */
-.ticket {
-  margin: 48px auto 0;
-  max-width: 520px;
-  background: #fff8e7;
-  color: var(--ink);
-  border-radius: 18px;
-  padding: 0 24px 22px;
-  position: relative;
-  box-shadow: 0 12px 30px rgba(0,0,0,.45);
-  transform: rotate(-1.2deg);
-  background-image: radial-gradient(circle at 0 50%, transparent 14px, #fff8e7 15px), radial-gradient(circle at 100% 50%, transparent 14px, #fff8e7 15px);
-  background-size: 51% 100%;
-  background-position: left, right;
-  background-repeat: no-repeat;
-}
-.ticket-head {
-  display: flex; justify-content: space-between;
-  margin: 0 -24px 14px;
-  padding: 10px 20px;
-  background: var(--green);
-  color: var(--snow);
-  font-weight: 700;
-  letter-spacing: .1em;
-  font-size: .8rem;
-  border-radius: 18px 18px 0 0;
-  border-bottom: 3px dashed var(--gold);
-}
-.ticket h3 { color: var(--red); }
-.setlist { list-style: none; padding: 0; margin: 0; font-size: 1.1rem; font-weight: 600; }
-.setlist li { padding: 6px 0; border-bottom: 1px dashed rgba(29,43,34,.2); }
-.setlist li span { color: var(--red); font-weight: 400; }
-.setlist .encore { color: var(--green); }
-.ticket-foot { margin: 14px 0 0; font-size: .9rem; font-style: italic; opacity: .8; }
-
-/* ---------- Lore ---------- */
-.lore { margin: 48px auto 0; max-width: 620px; line-height: 1.6; }
-.lore p { margin: 0; opacity: .9; }
 
 footer {
   position: relative;
