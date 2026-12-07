@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is It Goosemas?</title>
+  <meta name="description" content="Is it Goosemas? Is it Goosemas Eve? Find out here, with a countdown to the most honkin' holiday of the year.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪿</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-state="loading">
+  <div id="snow" aria-hidden="true"></div>
+
+  <ul class="lights" aria-hidden="true"></ul>
+
+  <main>
+    <p class="kicker">The official answer to the only question that matters</p>
+    <h1 class="question">Is it Goosemas?</h1>
+
+    <div class="goose-stage" aria-hidden="true">
+      <svg class="goose" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+        <!-- body -->
+        <ellipse cx="105" cy="160" rx="68" ry="45" fill="#fdfdfd" stroke="#1d2b22" stroke-width="4"/>
+        <!-- wing -->
+        <path class="wing" d="M75 150 Q105 115 150 150 Q120 175 75 150 Z" fill="#e9eef0" stroke="#1d2b22" stroke-width="4"/>
+        <!-- tail -->
+        <path d="M168 150 L192 135 L180 162 Z" fill="#fdfdfd" stroke="#1d2b22" stroke-width="4" stroke-linejoin="round"/>
+        <!-- neck -->
+        <path d="M62 140 Q48 95 70 60" fill="none" stroke="#1d2b22" stroke-width="30" stroke-linecap="round"/>
+        <path d="M62 140 Q48 95 70 60" fill="none" stroke="#fdfdfd" stroke-width="22" stroke-linecap="round"/>
+        <!-- head -->
+        <circle cx="72" cy="56" r="22" fill="#fdfdfd" stroke="#1d2b22" stroke-width="4"/>
+        <!-- beak -->
+        <path class="beak" d="M52 58 L22 64 L52 70 Z" fill="#ff8a1f" stroke="#1d2b22" stroke-width="4" stroke-linejoin="round"/>
+        <!-- eye -->
+        <circle cx="66" cy="50" r="4.5" fill="#1d2b22"/>
+        <circle cx="64.5" cy="48.5" r="1.5" fill="#fff"/>
+        <!-- scarf -->
+        <path d="M50 92 Q66 102 84 92 L86 104 Q66 114 48 104 Z" fill="#d62839" stroke="#1d2b22" stroke-width="3"/>
+        <path d="M78 100 L90 130 L78 132 L70 104 Z" fill="#d62839" stroke="#1d2b22" stroke-width="3"/>
+        <path d="M56 96 L58 106 M66 98 L67 108 M76 96 L76 106" stroke="#fff" stroke-width="3"/>
+        <!-- santa hat -->
+        <path d="M54 40 Q70 0 110 18 Q92 22 92 40 Z" fill="#d62839" stroke="#1d2b22" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="48" y="34" width="50" height="12" rx="6" fill="#fff" stroke="#1d2b22" stroke-width="3"/>
+        <circle cx="112" cy="20" r="8" fill="#fff" stroke="#1d2b22" stroke-width="3"/>
+        <!-- feet -->
+        <path d="M95 202 L85 214 L108 214 Z M120 202 L112 214 L134 214 Z" fill="#ff8a1f" stroke="#1d2b22" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M100 200 L97 205 M125 200 L122 205" stroke="#1d2b22" stroke-width="4"/>
+      </svg>
+      <div class="honk">HONK!</div>
+    </div>
+
+    <h2 class="answer" id="answer">…</h2>
+    <p class="subtitle" id="subtitle"></p>
+
+    <section class="countdown" id="countdown" hidden>
+      <p class="countdown-label" id="countdown-label"></p>
+      <div class="units">
+        <div class="unit"><span class="num" data-unit="days">0</span><span class="lbl">days</span></div>
+        <div class="unit"><span class="num" data-unit="hours">00</span><span class="lbl">hours</span></div>
+        <div class="unit"><span class="num" data-unit="minutes">00</span><span class="lbl">minutes</span></div>
+        <div class="unit"><span class="num" data-unit="seconds">00</span><span class="lbl">seconds</span></div>
+      </div>
+    </section>
+
+    <section class="calendar">
+      <h3>The Goosemas Calendar</h3>
+      <div class="days" id="days"></div>
+    </section>
+
+    <section class="ticket">
+      <div class="ticket-head">
+        <span>🎟️ ADMIT ONE FLOCK</span>
+        <span>GOOSEMAS</span>
+      </div>
+      <h3>A Goosemas Setlist of Our Dreams</h3>
+      <ol class="setlist">
+        <li>Hot Tea <span>(by the fire)</span></li>
+        <li>Arcadia <span>→</span> Madhuvan</li>
+        <li>Hungersite</li>
+        <li>Tumble <span>(in the snow)</span></li>
+        <li>Rockdale <span>→</span> Arrow</li>
+        <li>Echo of a Rose</li>
+        <li class="encore">E: Elmeg the Wise <span>→</span> Animal</li>
+      </ol>
+      <p class="ticket-foot">Wishing you jams that never end and a holiday with no setbreak.</p>
+    </section>
+
+    <section class="lore">
+      <h3>What is Goosemas?</h3>
+      <p>Goosemas is the yearly holiday-season celebration of Goose, the jam band out of Connecticut. Ugly sweaters, Santa hats in the crowd, long improvisational trips, and a whole flock of fans gathering to honk in the season. Every December the flock migrates. Wherever they land, it's Goosemas.</p>
+    </section>
+  </main>
+
+  <div class="flock" id="flock" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <footer>
+    Made with 🪿 and ❤️ for the flock · Times are in your local timezone · Not affiliated with Goose the band
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
