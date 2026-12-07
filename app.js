@@ -1,42 +1,73 @@
 (() => {
   "use strict";
 
-  // Goosemas dates by year (month is 1-based). Years not listed fall back to DEFAULT.
-  const GOOSEMAS = {
-    2026: { eve: [12, 10], days: [[12, 11], [12, 12]] },
-  };
-  const DEFAULT = { eve: [12, 10], days: [[12, 11], [12, 12]] };
+  // All Goosemas times are US Eastern, regardless of the visitor's timezone.
+  const TZ = "America/New_York";
 
-  // Testing: ?now=2026-12-11T09:00 starts the clock at that local time and keeps ticking.
+  // Goosemas dates by year (month is 1-based). Years not listed fall back to DEFAULT.
+  // Eve starts at midnight ET on `eve` and runs until Goosemas starts at `start` ET
+  // on the first day. Goosemas ends at midnight ET after the last day.
+  const GOOSEMAS = {
+    2026: { eve: [12, 10], days: [[12, 11], [12, 12]], start: [19, 30] },
+  };
+  const DEFAULT = { eve: [12, 10], days: [[12, 11], [12, 12]], start: [19, 30] };
+
+  // Testing: ?now=2026-12-11T19:29:50-05:00 starts the clock at that moment and keeps ticking.
   const params = new URLSearchParams(location.search);
   const override = params.get("now") ? new Date(params.get("now")) : null;
   const offset = override && !isNaN(override) ? override.getTime() - Date.now() : 0;
   const now = () => new Date(Date.now() + offset);
 
-  const at = (y, [m, d]) => new Date(y, m - 1, d, 0, 0, 0, 0);
-  const dayAfter = (date) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1);
+  // Wall-clock parts of an instant in Eastern time.
+  const partsFmt = new Intl.DateTimeFormat("en-US", {
+    timeZone: TZ, hourCycle: "h23",
+    year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric",
+  });
+  function etParts(date) {
+    const p = {};
+    for (const { type, value } of partsFmt.formatToParts(date)) p[type] = Number(value);
+    return p;
+  }
+
+  // The instant when it is y-m-d h:min in Eastern time (handles EST/EDT).
+  function et(y, m, d, h = 0, min = 0) {
+    const want = Date.UTC(y, m - 1, d, h, min);
+    let guess = want;
+    for (let i = 0; i < 2; i++) {
+      const p = etParts(new Date(guess));
+      const seen = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+      guess += want - seen;
+    }
+    return new Date(guess);
+  }
 
   function window_(year) {
     const cfg = GOOSEMAS[year] || DEFAULT;
-    const days = cfg.days.map((md) => at(year, md));
+    const days = cfg.days.map(([m, d], i) => ({
+      date: et(year, m, d),
+      begins: i === 0 ? et(year, m, d, ...cfg.start) : et(year, m, d),
+    }));
+    const [lm, ld] = cfg.days[cfg.days.length - 1];
     return {
       year,
-      eve: at(year, cfg.eve),
-      start: days[0],
-      end: dayAfter(days[days.length - 1]),
+      eve: et(year, ...cfg.eve),
+      start: days[0].begins,
+      end: et(year, lm, ld + 1),
       days,
     };
   }
 
   function status(t) {
-    const w = window_(t.getFullYear());
+    const year = etParts(t).year;
+    const w = window_(year);
     if (t < w.eve) return { state: "before", w, target: w.start };
     if (t < w.start) return { state: "eve", w, target: w.start };
     if (t < w.end) {
-      const idx = w.days.findIndex((d) => t >= d && t < dayAfter(d));
-      return { state: "goosemas", w, target: w.end, day: idx + 1 };
+      let day = 1;
+      w.days.forEach((d, i) => { if (t >= d.begins) day = i + 1; });
+      return { state: "goosemas", w, target: w.end, day };
     }
-    const next = window_(t.getFullYear() + 1);
+    const next = window_(year + 1);
     return { state: "after", w: next, prev: w, target: next.start };
   }
 
@@ -49,17 +80,29 @@
   const nums = {};
   document.querySelectorAll(".num").forEach((el) => (nums[el.dataset.unit] = el));
 
-  const fmtDate = (d) => d.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+  const fmtDate = (d) => d.toLocaleDateString(undefined, { timeZone: TZ, weekday: "long", month: "long", day: "numeric", year: "numeric" });
+  const fmtTime = (d, tz) => d.toLocaleTimeString(undefined, { timeZone: tz, hour: "numeric", minute: "2-digit" });
+  const fmtStart = (d) => `${fmtDate(d)} at ${fmtTime(d, TZ)} ET`;
+
+  // "(4:30 PM your time)" when the visitor isn't on Eastern time.
+  const localTZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const sameAsET = (d) => fmtTime(d, TZ) === fmtTime(d, localTZ);
+  function yourTime(d) {
+    if (sameAsET(d)) return "";
+    const day = d.toLocaleDateString(undefined, { timeZone: TZ, weekday: "short" }) === d.toLocaleDateString(undefined, { weekday: "short" })
+      ? "" : `${d.toLocaleDateString(undefined, { weekday: "short" })} `;
+    return ` (${day}${fmtTime(d, localTZ)} your time)`;
+  }
 
   const COPY = {
     before: (s) => ({
       answer: "Not yet. 🪿",
-      sub: `The flock is still migrating. Goosemas Eve lands on ${fmtDate(s.w.eve)}, and Goosemas runs ${s.w.days.length} glorious days after that.`,
+      sub: `The flock is still migrating. Goosemas Eve lands on ${fmtDate(s.w.eve)}, and Goosemas kicks off ${fmtStart(s.w.start)}${yourTime(s.w.start)}.`,
       label: `Countdown to Goosemas ${s.w.year}`,
     }),
     eve: (s) => ({
       answer: "It's Goosemas Eve! ✨",
-      sub: "Hang your stockings by the merch table. Put the Hot Tea on. Goosemas begins at midnight.",
+      sub: `Hang your stockings by the merch table. Put the Hot Tea on. Goosemas begins ${s.w.start.toLocaleDateString(undefined, { timeZone: TZ, weekday: "long" })} at ${fmtTime(s.w.start, TZ)} ET${yourTime(s.w.start)}.`,
       label: "Goosemas begins in",
     }),
     goosemas: (s) => ({
@@ -69,7 +112,7 @@
     }),
     after: (s) => ({
       answer: "Goosemas has passed. 🥲",
-      sub: `Goosemas ${s.prev.year} is in the books. Rest those dancing feet: the flock returns on ${fmtDate(s.w.start)}.`,
+      sub: `Goosemas ${s.prev.year} is in the books. Rest those dancing feet: the flock returns ${fmtStart(s.w.start)}${yourTime(s.w.start)}.`,
       label: `Countdown to Goosemas ${s.w.year}`,
     }),
   };
@@ -117,16 +160,24 @@
   function renderCalendar(s, t) {
     const w = s.w;
     const items = [{ date: w.eve, label: "Goosemas Eve", cls: "eve" }].concat(
-      w.days.map((d, i) => ({ date: d, label: `Goosemas Day ${i + 1}`, cls: "" }))
+      w.days.map((d, i) => ({
+        date: d.date,
+        label: `Goosemas Day ${i + 1}`,
+        cls: "",
+        time: d.begins.getTime() !== d.date.getTime() ? `${fmtTime(d.begins, TZ)} ET` : "",
+      }))
     );
-    const today = new Date(t.getFullYear(), t.getMonth(), t.getDate()).getTime();
+    const ymd = (d) => { const p = etParts(d); return `${p.year}-${p.month}-${p.day}`; };
+    const today = ymd(t);
+    const opt = (o) => ({ timeZone: TZ, ...o });
     $("days").innerHTML = items
       .map(
         (it) => `
-      <div class="day ${it.cls} ${it.date.getTime() === today ? "today" : ""}">
+      <div class="day ${it.cls} ${ymd(it.date) === today ? "today" : ""}">
         <div class="top">${it.label}</div>
-        <div class="date">${it.date.toLocaleDateString(undefined, { month: "short", day: "numeric" })}</div>
-        <div class="dow">${it.date.toLocaleDateString(undefined, { weekday: "long" })}, ${it.date.getFullYear()}</div>
+        <div class="date">${it.date.toLocaleDateString(undefined, opt({ month: "short", day: "numeric" }))}</div>
+        <div class="dow">${it.date.toLocaleDateString(undefined, opt({ weekday: "long" }))}, ${etParts(it.date).year}</div>
+        ${it.time ? `<div class="time">Starts ${it.time}</div>` : ""}
       </div>`
       )
       .join("");
