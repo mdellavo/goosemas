@@ -216,8 +216,19 @@ footer {
   z-index: 2;
   padding: 24px 16px 40px;
   font-size: .8rem;
-  opacity: .6;
 }
+footer p { margin: 0; }
+footer .fine { opacity: .6; margin-top: 10px; }
+footer .contact { font-size: 1rem; }
+footer .contact a {
+  color: var(--gold);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px dashed currentColor;
+  overflow-wrap: anywhere;
+}
+footer .contact a:hover,
+footer .contact a:focus-visible { color: var(--snow); outline: none; }
 
 /* ---------- Lights ---------- */
 .lights {
@@ -351,7 +362,6 @@ body.state-goosemas .calendar h3,
 body.state-goosemas footer {
   text-shadow: 0 2px 6px rgba(0, 0, 0, .85);
 }
-body.state-goosemas footer { opacity: .85; }
 
 /* ---------- Snow ---------- */
 #snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
