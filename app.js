@@ -134,12 +134,22 @@
       startCelebration(s.state);
     }
 
+    document.documentElement.style.setProperty("--glow", glowLevel(s, t).toFixed(3));
+
     const ms = Math.max(0, s.target - t);
     const total = Math.floor(ms / 1000);
     setNum("days", Math.floor(total / 86400), false);
     setNum("hours", Math.floor((total % 86400) / 3600), true);
     setNum("minutes", Math.floor((total % 3600) / 60), true);
     setNum("seconds", total % 60, true);
+  }
+
+  // Snow glow ramps up over the celebration: 0.25 -> 0.6 across Eve, 0.6 -> 1 across Goosemas.
+  function glowLevel(s, t) {
+    const progress = (from, to) => Math.min(1, Math.max(0, (t - from) / (to - from)));
+    if (s.state === "eve") return 0.25 + 0.35 * progress(s.w.eve, s.w.start);
+    if (s.state === "goosemas") return 0.6 + 0.4 * progress(s.w.start, s.w.end);
+    return 0;
   }
 
   function setNum(unit, value, pad) {
@@ -200,8 +210,10 @@
       f.style.fontSize = `${8 + Math.random() * 16}px`;
       f.style.opacity = (0.4 + Math.random() * 0.6).toFixed(2);
       f.style.setProperty("--drift", `${(Math.random() - 0.5) * 120}px`);
-      f.style.animationDuration = `${8 + Math.random() * 12}s`;
-      f.style.animationDelay = `${-Math.random() * 20}s`;
+      f.style.setProperty("--fall-dur", `${8 + Math.random() * 12}s`);
+      f.style.setProperty("--fall-delay", `${-Math.random() * 20}s`);
+      f.style.setProperty("--psy-dur", `${2 + Math.random() * 3}s`);
+      f.style.setProperty("--psy-delay", `${-Math.random() * 5}s`);
       box.appendChild(f);
     }
   }
