@@ -384,11 +384,12 @@ body.celebrate .flake {
   animation:
     fall var(--fall-dur) linear var(--fall-delay) infinite,
     psychedelic var(--psy-dur) linear var(--psy-delay) infinite;
+  /* Glow is text-shadow only. Don't add `filter` here: Safari renders filtered
+     elements into a clipped layer, which shows up as a glowing box per flake. */
   text-shadow:
     0 0 calc(2px + var(--glow) * 8px) currentColor,
     0 0 calc(4px + var(--glow) * 18px) currentColor,
     0 0 calc(var(--glow) * 36px) currentColor;
-  filter: saturate(calc(1 + var(--glow))) brightness(calc(1 + var(--glow) * .4));
 }
 @keyframes psychedelic {
   0%      { color: hsl(0 100% 65%); }

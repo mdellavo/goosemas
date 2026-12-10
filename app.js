@@ -201,7 +201,9 @@
   function buildSnow() {
     if (reduceMotion) return;
     const box = $("snow");
-    const glyphs = ["❄", "❅", "❆", "•"];
+    // U+FE0E asks for text (not emoji) presentation, so iOS draws a glyph that takes
+    // the CSS color instead of the fixed blue snowflake emoji.
+    const glyphs = ["❄\uFE0E", "❅\uFE0E", "❆\uFE0E", "•"];
     for (let i = 0; i < 60; i++) {
       const f = document.createElement("span");
       f.className = "flake";
