@@ -399,20 +399,6 @@ body.state-after .aftermath {
   overflow: hidden;
   pointer-events: none;
 }
-/* Snowbank */
-body.state-after .aftermath::before {
-  content: "";
-  position: absolute;
-  left: -5%;
-  right: -5%;
-  top: 22%;
-  bottom: 0;
-  border-radius: 50% 50% 0 0 / 60px 60px 0 0;
-  background:
-    linear-gradient(180deg, rgba(225, 240, 245, .22), rgba(225, 240, 245, .08) 60%, rgba(225, 240, 245, .03)),
-    linear-gradient(180deg, #1a2a26, #241216);
-  box-shadow: inset 0 3px 0 rgba(255, 255, 255, .25);
-}
 .litter {
   position: absolute;
   transform: translate(-50%, -50%) rotate(var(--r));
