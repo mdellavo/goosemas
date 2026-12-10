@@ -70,44 +70,26 @@
   // ---------- DOM ----------
   const $ = (id) => document.getElementById(id);
   const answer = $("answer");
-  const subtitle = $("subtitle");
   const countdown = $("countdown");
   const countdownLabel = $("countdown-label");
   const nums = {};
   document.querySelectorAll(".num").forEach((el) => (nums[el.dataset.unit] = el));
 
-  const fmtDate = (d) => d.toLocaleDateString(undefined, { timeZone: TZ, weekday: "long", month: "long", day: "numeric", year: "numeric" });
-  const fmtTime = (d, tz) => d.toLocaleTimeString(undefined, { timeZone: tz, hour: "numeric", minute: "2-digit" });
-
-  // "(Thu 9:00 PM your time)" when the visitor isn't on Eastern time.
-  const localTZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const sameAsET = (d) => fmtTime(d, TZ) === fmtTime(d, localTZ);
-  function yourTime(d) {
-    if (sameAsET(d)) return "";
-    const day = d.toLocaleDateString(undefined, { timeZone: TZ, weekday: "short" }) === d.toLocaleDateString(undefined, { weekday: "short" })
-      ? "" : `${d.toLocaleDateString(undefined, { weekday: "short" })} `;
-    return ` (${day}${fmtTime(d, localTZ)} your time)`;
-  }
-
   const COPY = {
     before: (s) => ({
       answer: "Not yet. 🪿",
-      sub: `The flock is still migrating. Goosemas Eve lands on ${fmtDate(s.w.eve)}, and Goosemas arrives at midnight ET on ${fmtDate(s.w.start)}${yourTime(s.w.start)}.`,
       label: `Countdown to Goosemas ${s.w.year}`,
     }),
     eve: (s) => ({
       answer: "It's Goosemas Eve! ✨",
-      sub: `Hang your stockings by the merch table. Put the Hot Tea on. Goosemas begins at midnight ET${yourTime(s.w.start)}.`,
       label: "Goosemas begins in",
     }),
     goosemas: (s) => ({
       answer: "YES! IT'S GOOSEMAS! 🎄",
-      sub: `Day ${s.day} of ${s.w.days.length}. Honk if you love jams. Merry Goosemas to the whole flock!`,
       label: "Goosemas magic remaining",
     }),
     after: (s) => ({
       answer: "Goosemas has passed. 🥲",
-      sub: `Goosemas ${s.prev.year} is in the books. Rest those dancing feet: the flock returns at midnight ET on ${fmtDate(s.w.start)}${yourTime(s.w.start)}.`,
       label: `Countdown to Goosemas ${s.w.year}`,
     }),
   };
@@ -126,9 +108,8 @@
       document.body.className = `state-${s.state}`;
       if (s.state === "goosemas" || s.state === "eve") document.body.classList.add("celebrate");
       answer.textContent = c.answer;
-      subtitle.textContent = c.sub;
       countdownLabel.textContent = c.label;
-      // No countdown once Goosemas is over; the subtitle says when it returns.
+      // No countdown once Goosemas is over.
       countdown.hidden = s.state === "after";
       document.title = s.state === "goosemas" ? "🎄 YES! It's Goosemas!" : s.state === "eve" ? "✨ It's Goosemas Eve!" : "Is It Goosemas?";
       renderCalendar(s, t);

@@ -58,13 +58,6 @@ h1, h2, h3 { font-family: "Mountains of Christmas", cursive; margin: 0; }
   text-shadow: 3px 3px 0 var(--red-deep);
 }
 
-.subtitle {
-  font-size: 1.15rem;
-  opacity: .9;
-  margin: 8px auto 0;
-  max-width: 560px;
-}
-
 /* ---------- Goose ---------- */
 .goose-stage {
   position: relative;
@@ -358,7 +351,6 @@ body.state-goosemas .lightshow {
   background:
     radial-gradient(ellipse 60% 70% at 50% 45%, rgba(7, 20, 14, .62) 0%, rgba(7, 20, 14, .35) 60%, rgba(7, 20, 14, .15) 100%);
 }
-body.state-goosemas .subtitle,
 body.state-goosemas .countdown-label,
 body.state-goosemas .calendar h3,
 body.state-goosemas footer {
@@ -374,7 +366,6 @@ body.state-goosemas footer {
 :root { --footer-h: 0px; }
 body.state-after { padding-bottom: calc(var(--ground-h) + var(--footer-h)); }
 /* After Goosemas the page is just the heading and the morning-after scene. */
-body.state-after .subtitle,
 body.state-after .calendar { display: none; }
 /* Footer pinned to the bottom, in its own strip under the ground. */
 body.state-after footer {
