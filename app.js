@@ -128,7 +128,8 @@
       answer.textContent = c.answer;
       subtitle.textContent = c.sub;
       countdownLabel.textContent = c.label;
-      countdown.hidden = false;
+      // No countdown once Goosemas is over; the subtitle says when it returns.
+      countdown.hidden = s.state === "after";
       document.title = s.state === "goosemas" ? "🎄 YES! It's Goosemas!" : s.state === "eve" ? "✨ It's Goosemas Eve!" : "Is It Goosemas?";
       renderCalendar(s, t);
       startCelebration(s.state);
@@ -395,9 +396,9 @@
     for (let i = 0; i < geese; i++) {
       const x = ((i + 0.5) / geese) * 100 + rand(-4, 4);
       const flip = Math.random() < 0.5 ? -1 : 1;
-      const size = rand(110, 160).toFixed(0);
+      const size = rand(0.6, 0.85).toFixed(2); // fraction of the ground height
       parts.push(`
-        <div class="sleepy" style="left:${x.toFixed(1)}%;top:${rand(34, 52).toFixed(0)}%;width:${size}px;--flip:${flip};--tilt:${rand(-8, 8).toFixed(0)}deg">
+        <div class="sleepy" style="left:${x.toFixed(1)}%;top:${rand(30, 48).toFixed(0)}%;width:calc(var(--ground-h) * ${size});--flip:${flip};--tilt:${rand(-8, 8).toFixed(0)}deg">
           ${SLEEPY_GOOSE}
           <span class="zzz" style="--delay:${-rand(0, 3).toFixed(2)}s"><i>z</i><i>z</i><i>Z</i></span>
         </div>`);

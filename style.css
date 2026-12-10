@@ -367,13 +367,20 @@ body.state-goosemas footer {
 
 /* ---------- Aftermath (after Goosemas) ---------- */
 .aftermath { display: none; }
+/* Pinned to the bottom of the screen so it's always visible; the body gets matching
+   bottom padding so the footer can still scroll up above it. */
+:root { --ground-h: clamp(130px, 24vh, 230px); }
+body.state-after { padding-bottom: var(--ground-h); }
 body.state-after .aftermath {
   display: block;
-  position: relative;
-  z-index: 2;
-  height: 240px;
-  margin-top: 16px;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  height: var(--ground-h);
   overflow: hidden;
+  pointer-events: none;
 }
 /* Snowbank */
 body.state-after .aftermath::before {
@@ -384,7 +391,9 @@ body.state-after .aftermath::before {
   top: 22%;
   bottom: 0;
   border-radius: 50% 50% 0 0 / 60px 60px 0 0;
-  background: linear-gradient(180deg, rgba(225, 240, 245, .22), rgba(225, 240, 245, .08) 60%, rgba(225, 240, 245, .03));
+  background:
+    linear-gradient(180deg, rgba(225, 240, 245, .22), rgba(225, 240, 245, .08) 60%, rgba(225, 240, 245, .03)),
+    linear-gradient(180deg, #1a2a26, #2a1418);
   box-shadow: inset 0 3px 0 rgba(255, 255, 255, .25);
 }
 .litter {
