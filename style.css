@@ -371,6 +371,9 @@ body.state-goosemas footer {
    bottom padding so the footer can still scroll up above it. */
 :root { --ground-h: clamp(130px, 24vh, 230px); }
 body.state-after { padding-bottom: var(--ground-h); }
+/* After Goosemas the page is just the heading and the morning-after scene. */
+body.state-after .subtitle,
+body.state-after .calendar { display: none; }
 body.state-after .aftermath {
   display: block;
   position: fixed;
