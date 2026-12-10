@@ -363,9 +363,17 @@
       <circle cx="62" cy="74" r="5" fill="#fff" stroke="#1d2b22" stroke-width="2.5"/>
     </svg>`;
 
+  // The pinned footer's height varies with wrapping, so measure it for the CSS.
+  function measureFooter() {
+    const h = document.body.classList.contains("state-after") ? document.querySelector("footer").offsetHeight : 0;
+    document.documentElement.style.setProperty("--footer-h", `${h}px`);
+  }
+  addEventListener("resize", measureFooter);
+
   let aftermathBuilt = false;
   function buildAftermath(state) {
     const box = $("aftermath");
+    measureFooter();
     if (state !== "after") { box.innerHTML = ""; aftermathBuilt = false; return; }
     if (aftermathBuilt) return;
     aftermathBuilt = true;

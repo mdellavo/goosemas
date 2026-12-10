@@ -370,16 +370,30 @@ body.state-goosemas footer {
 /* Pinned to the bottom of the screen so it's always visible; the body gets matching
    bottom padding so the footer can still scroll up above it. */
 :root { --ground-h: clamp(130px, 24vh, 230px); }
-body.state-after { padding-bottom: var(--ground-h); }
+/* --footer-h is measured by app.js; the footer sits in its own strip under the ground. */
+:root { --footer-h: 0px; }
+body.state-after { padding-bottom: calc(var(--ground-h) + var(--footer-h)); }
 /* After Goosemas the page is just the heading and the morning-after scene. */
 body.state-after .subtitle,
 body.state-after .calendar { display: none; }
+/* Footer pinned to the bottom, in its own strip under the ground. */
+body.state-after footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  padding: 10px 16px 12px;
+  background: #241216;
+  border-top: 1px solid rgba(225, 240, 245, .12);
+}
+body.state-after footer .fine { margin-top: 4px; }
 body.state-after .aftermath {
   display: block;
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: var(--footer-h);
   z-index: 3;
   height: var(--ground-h);
   overflow: hidden;
@@ -396,7 +410,7 @@ body.state-after .aftermath::before {
   border-radius: 50% 50% 0 0 / 60px 60px 0 0;
   background:
     linear-gradient(180deg, rgba(225, 240, 245, .22), rgba(225, 240, 245, .08) 60%, rgba(225, 240, 245, .03)),
-    linear-gradient(180deg, #1a2a26, #2a1418);
+    linear-gradient(180deg, #1a2a26, #241216);
   box-shadow: inset 0 3px 0 rgba(255, 255, 255, .25);
 }
 .litter {
