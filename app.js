@@ -132,6 +132,7 @@
       document.title = s.state === "goosemas" ? "🎄 YES! It's Goosemas!" : s.state === "eve" ? "✨ It's Goosemas Eve!" : "Is It Goosemas?";
       renderCalendar(s, t);
       startCelebration(s.state);
+      buildAftermath(s.state);
     }
 
     document.documentElement.style.setProperty("--glow", glowLevel(s, t).toFixed(3));
@@ -343,6 +344,66 @@
     h.style.animation = "honkpop 1.2s ease-in-out 1";
     setTimeout(() => (h.style.animation = ""), 1250);
   });
+
+  // ---------- Aftermath (after Goosemas) ----------
+  // A passed-out goose: on its back, feet up, X eyes, hat knocked off.
+  const SLEEPY_GOOSE = `
+    <svg viewBox="0 0 130 80" xmlns="http://www.w3.org/2000/svg">
+      <path d="M78 34 L74 10 M96 34 L100 12" stroke="#1d2b22" stroke-width="4" stroke-linecap="round"/>
+      <path d="M74 10 L64 4 L82 2 Z M100 12 L92 3 L110 5 Z" fill="#ff8a1f" stroke="#1d2b22" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="84" cy="52" rx="40" ry="20" fill="#fdfdfd" stroke="#1d2b22" stroke-width="4"/>
+      <path d="M68 48 Q86 66 106 50" fill="none" stroke="#c9d3d6" stroke-width="4" stroke-linecap="round"/>
+      <path d="M48 56 Q30 66 18 62" fill="none" stroke="#1d2b22" stroke-width="20" stroke-linecap="round"/>
+      <path d="M48 56 Q30 66 18 62" fill="none" stroke="#fdfdfd" stroke-width="13" stroke-linecap="round"/>
+      <circle cx="16" cy="62" r="12" fill="#fdfdfd" stroke="#1d2b22" stroke-width="4"/>
+      <path d="M8 70 L-2 78 L12 75 Z" fill="#ff8a1f" stroke="#1d2b22" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M10 56 L16 62 M16 56 L10 62" stroke="#1d2b22" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M44 74 Q36 56 52 52 Q54 64 60 72 Z" fill="#d62839" stroke="#1d2b22" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="62" cy="74" r="5" fill="#fff" stroke="#1d2b22" stroke-width="2.5"/>
+    </svg>`;
+
+  let aftermathBuilt = false;
+  function buildAftermath(state) {
+    const box = $("aftermath");
+    if (state !== "after") { box.innerHTML = ""; aftermathBuilt = false; return; }
+    if (aftermathBuilt) return;
+    aftermathBuilt = true;
+
+    const rand = (a, b) => a + Math.random() * (b - a);
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    const parts = [];
+
+    // Litter: glowing snowflakes, feathers, confetti
+    const width = Math.max(320, innerWidth);
+    const litterCount = Math.round(width / 9);
+    const confettiColors = ["#d62839", "#1f8a4c", "#f6c445", "#ffffff", "#ff8a1f", "#3fa9f5", "#ff5ac8"];
+    for (let i = 0; i < litterCount; i++) {
+      const x = rand(0, 100).toFixed(2), y = rand(30, 96).toFixed(1), r = rand(0, 360).toFixed(0);
+      const kind = pick(["flake", "flake", "feather", "confetti", "confetti", "confetti"]);
+      if (kind === "flake") {
+        const hue = Math.floor(rand(0, 360));
+        parts.push(`<span class="litter flake" style="left:${x}%;top:${y}%;--h:${hue};--r:${r}deg;--d:${rand(1.5, 4).toFixed(2)}s;--delay:${-rand(0, 4).toFixed(2)}s;font-size:${rand(10, 20).toFixed(0)}px">${pick(["❄\uFE0E", "❅\uFE0E", "❆\uFE0E"])}</span>`);
+      } else if (kind === "feather") {
+        parts.push(`<span class="litter feather" style="left:${x}%;top:${y}%;--r:${r}deg;width:${rand(14, 24).toFixed(0)}px"></span>`);
+      } else {
+        parts.push(`<span class="litter confetti" style="left:${x}%;top:${y}%;--r:${r}deg;background:${pick(confettiColors)}"></span>`);
+      }
+    }
+
+    // Passed-out geese, spread across the width with some jitter
+    const geese = Math.max(3, Math.round(width / 210));
+    for (let i = 0; i < geese; i++) {
+      const x = ((i + 0.5) / geese) * 100 + rand(-4, 4);
+      const flip = Math.random() < 0.5 ? -1 : 1;
+      const size = rand(110, 160).toFixed(0);
+      parts.push(`
+        <div class="sleepy" style="left:${x.toFixed(1)}%;top:${rand(34, 52).toFixed(0)}%;width:${size}px;--flip:${flip};--tilt:${rand(-8, 8).toFixed(0)}deg">
+          ${SLEEPY_GOOSE}
+          <span class="zzz" style="--delay:${-rand(0, 3).toFixed(2)}s"><i>z</i><i>z</i><i>Z</i></span>
+        </div>`);
+    }
+    box.innerHTML = parts.join("");
+  }
 
   buildLights();
   buildSnow();

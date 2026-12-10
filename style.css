@@ -365,6 +365,84 @@ body.state-goosemas footer {
   text-shadow: 0 2px 6px rgba(0, 0, 0, .85);
 }
 
+/* ---------- Aftermath (after Goosemas) ---------- */
+.aftermath { display: none; }
+body.state-after .aftermath {
+  display: block;
+  position: relative;
+  z-index: 2;
+  height: 240px;
+  margin-top: 16px;
+  overflow: hidden;
+}
+/* Snowbank */
+body.state-after .aftermath::before {
+  content: "";
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  top: 22%;
+  bottom: 0;
+  border-radius: 50% 50% 0 0 / 60px 60px 0 0;
+  background: linear-gradient(180deg, rgba(225, 240, 245, .22), rgba(225, 240, 245, .08) 60%, rgba(225, 240, 245, .03));
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, .25);
+}
+.litter {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--r));
+}
+.litter.flake {
+  color: hsl(var(--h) 100% 65%);
+  text-shadow: 0 0 6px currentColor, 0 0 14px currentColor;
+  animation: litter-glow var(--d) ease-in-out var(--delay) infinite alternate;
+}
+@keyframes litter-glow {
+  from { opacity: .45; }
+  to   { opacity: 1; }
+}
+.litter.feather {
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 -1px 0 #c9d3d6;
+  opacity: .9;
+}
+.litter.confetti { width: 8px; height: 4px; opacity: .9; }
+
+.sleepy {
+  position: absolute;
+  transform: translateX(-50%) scaleX(var(--flip)) rotate(var(--tilt));
+  filter: drop-shadow(0 6px 4px rgba(0, 0, 0, .35));
+}
+.sleepy svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sleepy { animation: snore 3.2s ease-in-out infinite; }
+@keyframes snore {
+  0%, 100% { transform: translateX(-50%) scaleX(var(--flip)) rotate(var(--tilt)) scaleY(1); }
+  50%      { transform: translateX(-50%) scaleX(var(--flip)) rotate(var(--tilt)) scaleY(1.04); }
+}
+.zzz {
+  position: absolute;
+  left: 4%;
+  top: -10%;
+  transform: scaleX(var(--flip));
+  font: 700 14px "Fredoka", sans-serif;
+  color: #cfe8ff;
+  pointer-events: none;
+}
+.zzz i {
+  position: absolute;
+  font-style: normal;
+  opacity: 0;
+  animation: zzz 3s ease-out var(--delay) infinite;
+}
+.zzz i:nth-child(2) { animation-delay: calc(var(--delay) + 1s); font-size: 17px; }
+.zzz i:nth-child(3) { animation-delay: calc(var(--delay) + 2s); font-size: 21px; }
+@keyframes zzz {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  15%  { opacity: 1; }
+  100% { transform: translate(-18px, -46px); opacity: 0; }
+}
+
 /* ---------- Snow ---------- */
 #snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
 .flake {
