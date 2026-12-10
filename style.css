@@ -231,8 +231,10 @@ footer .contact a:hover,
 footer .contact a:focus-visible { color: var(--snow); outline: none; }
 
 /* ---------- Lights ---------- */
+/* Absolute (not fixed) so the lights scroll away with the page instead of
+   covering the heading when scrolled. */
 .lights {
-  position: fixed;
+  position: absolute;
   top: -10px; left: 0; right: 0;
   z-index: 3;
   margin: 0; padding: 0;
