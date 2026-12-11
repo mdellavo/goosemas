@@ -109,8 +109,8 @@
       if (s.state === "goosemas" || s.state === "eve") document.body.classList.add("celebrate");
       answer.textContent = c.answer;
       countdownLabel.textContent = c.label;
-      // No countdown once Goosemas is over.
-      countdown.hidden = s.state === "after";
+      // Countdown only before Goosemas starts (before + Eve).
+      countdown.hidden = s.state === "goosemas" || s.state === "after";
       document.title = s.state === "goosemas" ? "🎄 YES! It's Goosemas!" : s.state === "eve" ? "✨ It's Goosemas Eve!" : "Is It Goosemas?";
       renderCalendar(s, t);
       startCelebration(s.state);
