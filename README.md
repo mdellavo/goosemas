@@ -1,6 +1,8 @@
 # Is It Goosemas? 🪿🎄
 
-A static site that tells you whether it's Goosemas, Goosemas Eve, or neither, with a live countdown.
+A static site that tells you whether it's Goosemas, Goosemas Eve, or neither. Live at <https://goosemas.quuux.org>.
+
+Before Goosemas it shows a live countdown; during Goosemas it celebrates; afterwards it counts down to next year.
 
 All times are US Eastern (`America/New_York`), whatever the visitor's timezone.
 
@@ -8,6 +10,14 @@ All times are US Eastern (`America/New_York`), whatever the visitor's timezone.
 - **Goosemas 2026:** Dec 11 – 12
 
 Each day runs midnight to midnight Eastern. Dates live in the `GOOSEMAS` table at the top of `app.js`. Years not listed reuse the same month and day.
+
+## Run locally
+
+No build step or dependencies. Serve the repo root and open the page:
+
+```sh
+python3 -m http.server 8000   # then visit http://localhost:8000
+```
 
 ## Testing other dates
 
@@ -20,4 +30,8 @@ Add `?now=` to the URL to start the clock at any moment. Include the offset (`-0
 
 ## Deploy
 
-Every push to `main` deploys to GitHub Pages via `.github/workflows/pages.yml`.
+Every push to `main` deploys to GitHub Pages via `.github/workflows/pages.yml`. Only `index.html`, `style.css` and `app.js` are published; the `dev-build` placeholder is replaced with the commit SHA for cache-busting and the footer build stamp.
+
+## Changelog
+
+[`CHANGELOG.md`](CHANGELOG.md) is generated from git history by `scripts/changelog.sh` and regenerated automatically on every push to `main`. Don't edit it by hand.

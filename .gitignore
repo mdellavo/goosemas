@@ -1,0 +1,10 @@
+# Editor swap/backup files
+*.swp
+*.swo
+*~
+
+# OS cruft
+.DS_Store
+
+# Local build output (CI assembles _site/)
+_site/
