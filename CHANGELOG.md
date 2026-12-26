@@ -8,6 +8,7 @@ Notable changes by date. Add an entry under the date when you make a notable cha
 - Added AGENTS.md with guidance for coding agents
 - Added this changelog
 - Removed a committed editor swap file and added a .gitignore
+- Licensed the project under the GNU General Public License v3.0 or later
 
 ## 2026-12-11
 

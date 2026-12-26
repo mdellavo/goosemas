@@ -35,3 +35,7 @@ Every push to `main` deploys to GitHub Pages via `.github/workflows/pages.yml`. 
 ## Changelog
 
 Notable changes are recorded by hand in [`CHANGELOG.md`](CHANGELOG.md), grouped by date.
+
+## License
+
+Licensed under the GNU General Public License v3.0 or later. See [LICENSE](LICENSE).
