@@ -34,4 +34,4 @@ Every push to `main` deploys to GitHub Pages via `.github/workflows/pages.yml`. 
 
 ## Changelog
 
-[`CHANGELOG.md`](CHANGELOG.md) is generated from git history by `scripts/changelog.sh` and regenerated automatically on every push to `main`. Don't edit it by hand.
+Notable changes are recorded by hand in [`CHANGELOG.md`](CHANGELOG.md), grouped by date.

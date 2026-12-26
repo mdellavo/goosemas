@@ -12,7 +12,7 @@ Guidance for coding agents working in this repo.
 - `app.js`: all logic in one IIFE: Eastern-time date math, state (`before` / `eve` / `goosemas` / `after`), countdown, calendar, decorations (snow, lights, flock, confetti, aftermath)
 - `style.css`: styles, keyed off `body.state-*` and `.celebrate` classes
 - `.github/workflows/pages.yml`: deploys to Pages on push to `main`
-- `.github/workflows/changelog.yml` + `scripts/changelog.sh`: regenerate `CHANGELOG.md`
+- `CHANGELOG.md`: hand-maintained, date-based changelog
 
 ## Commands
 
@@ -40,5 +40,5 @@ Guidance for coding agents working in this repo.
 - Pushing to `main` deploys to production immediately. Work on a branch and open a PR.
 - If you add a new site file, add it to the `cp` line in `pages.yml` or it won't be published.
 - Leave the GitHub Pages / custom-domain settings alone.
-- `CHANGELOG.md` is generated: don't hand-edit it; it regenerates on push to `main`.
+- For notable changes, add a bullet under today's date (`## YYYY-MM-DD`, newest first) in `CHANGELOG.md`: a plain past-tense sentence, no commit hash.
 - Never commit secrets, credentials, or editor/OS cruft (`*.swp`, `.DS_Store`; see `.gitignore`).
